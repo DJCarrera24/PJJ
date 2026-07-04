@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo Juvenil Zona 17 Lomas del norte</title>
+    <style>
+        :root {
+            --bg-main: #F3F7FA;
+            --white: #FFFFFF;
+            --celeste-pastel: #BCE3F2;
+            --celeste-glow: #E8F4F9;
+            --amarillo-pastel: #FFF1B7;
+            --amarillo-glow: #FFFBEA;
+            --text-dark: #2B3A42;
+            --text-muted: #5C6E78;
+            --text-brand: #3A6B7E;
+            --border: #E6EEF2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* --- HEADER REFRESCADO --- */
+        header {
+            background: linear-gradient(135deg, var(--white) 60%, var(--celeste-glow));
+            border-bottom: 3px solid var(--celeste-pastel);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(188, 227, 242, 0.15);
+        }
+
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-area h1 {
+            font-size: 1.6rem;
+            color: var(--text-brand);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-area p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .live-badge {
+            background-color: var(--celeste-pastel);
+            color: var(--text-brand);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .live-badge span {
+            width: 8px;
+            height: 8px;
+            background-color: var(--white);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(255,255,255,0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+
+        /* --- DASHBOARD CONTAINER --- */
+        .dashboard-container {
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* --- METRICS WIDGETS --- */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-widget {
+            background: var(--white);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(92, 110, 120, 0.02);
+            position: relative;
+        }
+
+        .metric-widget::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            border-radius: 16px 0 0 16px;
+            background-color: var(--celeste-pastel);
+        }
+
+        .metric-widget.highlighted::before {
+            background-color: var(--amarillo-pastel);
+        }
+
+        .metric-data h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .metric-data p {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-top: 5px;
+        }
+
+        .metric-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background-color: var(--celeste-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .metric-widget.highlighted .metric-icon {
+            background-color: var(--amarillo-glow);
+        }
+
+        .metric-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--text-brand);
+        }
+
+        /* --- HERO BANNER DE TEXTO --- */
+        .verse-banner {
+            background: linear-gradient(135deg, var(--white), var(--amarillo-glow));
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(255, 241, 183, 0.1);
+        }
+
+        .verse-banner q {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            display: block;
+            line-height: 1.7;
+        }
+
+        .verse-banner span {
+            display: block;
+            margin-top: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* --- CONTENIDO DE SEDES --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .sede-panel {
+            background: var(--white);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(92, 110, 120, 0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-header {
+            padding: 22px 25px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #FCFDFE;
+        }
+
+        .panel-title-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .panel-logo {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .panel-title-box h2 {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .schedule-tag {
+            background-color: var(--celeste-glow);
+            color: var(--text-brand);
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .sede-panel:nth-child(2) .schedule-tag {
+            background-color: var(--amarillo-glow);
+            color: #7A651A;
+        }
+
+        .panel-body {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .info-list {
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .info-item svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--text-brand);
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        /* --- GALERÍA EN MINIATURA --- */
+        .widget-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: auto;
+            margin-bottom: 25px;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border);
+        }
+
+        .gallery-img:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 5px 12px rgba(92, 110, 120, 0.1);
+        }
+
+        /* --- BOTÓN WAZE PASTEL --- */
+        .waze-anchor {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--celeste-glow);
+            color: var(--text-brand);
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            border: 1px solid var(--celeste-pastel);
+        }
+
+        .waze-anchor:hover {
+            background-color: var(--celeste-pastel);
+        }
+
+        .sede-panel:nth-child(2) .waze-anchor {
+            background-color: var(--amarillo-glow);
+            color: #7A651A;
+            border: 1px solid var(--amarillo-pastel);
+        }
+
+        .sede-panel:nth-child(2) .waze-anchor:hover {
+            background-color: var(--amarillo-pastel);
+        }
+
+        .waze-anchor svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* --- BOTTOM CALLOUT --- */
+        .bottom-banner {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 1.05rem;
+            color: var(--text-brand);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--celeste-glow), var(--amarillo-glow));
+            padding: 18px;
+            border-radius: 14px;
+            border: 1px dashed var(--celeste-pastel);
+        }
+
+        @media (max-width: 900px) {
+            .content-grid { grid-template-columns: 1fr; }
+            header { flex-direction: column; gap: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-area">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#3A6B7E"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            <div>
+                <h1>Grupos Juveniles</h1>
+                <p>Actividad + Aprendizaje</p>
+            </div>
+        </div>
+        <div class="live-badge">
+            <span></span> Comunidad Conectada
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+
+        <div class="metrics-row">
+            <div class="metric-widget">
+                <div class="metric-data">
+                    <h3>Propósito</h3>
+                    <p style="font-size: 1.05rem; font-weight: 600; margin-top: 6px; line-height: 1.4; color: var(--text-muted);">Un espacio familiar de acompañamiento espiritual, conocimiento de Jesús y la religión Católica.</p>
+                </div>
+                <div class="metric-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.5 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+            </div>
+            <div class="metric-widget highlighted">
+                <div class="metric-data">
+                    <h3>Disponibilidad</h3>
+                    <p>Siempre disponible</p>
+                </div>
+                <div class="metric-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                </div>
+            </div>
+            <div class="metric-widget">
+                <div class="metric-data">
+                    <h3>Puntos de Encuentro</h3>
+                    <p>2 Grupos Activos</p>
+                </div>
+                <div class="metric-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="verse-banner">
+            <q>"Vengan a mí todos los que están cansados y agobiados, y yo les daré descanso..."</q>
+            <span>— Mateo 11,28-29</span>
+        </div>
+
+        <div class="content-grid">
+            
+            <div class="sede-panel">
+                <div class="panel-header">
+                    <div class="panel-title-box">
+                        <img src="logojv.png" alt="Logo Jóvenes Valientes" class="panel-logo">
+                        <h2>Jóvenes Valientes</h2>
+                    </div>
+                    <span class="schedule-tag">Sábados — 4:30 p.m.</span>
+                </div>
+                <div class="panel-body">
+                    <div class="info-list">
+                        <div class="info-item">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            <div><strong>Ubicación:</strong> Templo San José, Residenciales del Norte, Zona 17.</div>
+                        </div>
+                        <div class="info-item">
+                            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 1.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                            <div><strong>Ideal para:</strong> Adolescentes y Jóvenes</div>
+                        </div>
+                    </div>
+
+                    <div class="widget-gallery">
+                        <img src="sabado1.jpeg" alt="Foto Sábado 1" class="gallery-img">
+                        <img src="sabado2.jpeg" alt="Foto Sábado 2" class="gallery-img">
+                        <img src="sabado3.jpeg" alt="Foto Sábado 3" class="gallery-img">
+                    </div>
+
+                    <a href="https://waze.com/ul/h9fxem74q0" target="_blank" class="waze-anchor">
+                        <svg viewBox="0 0 24 24"><path d="M21.71 11.29l-9-9c-.39-.39-1.03-.39-1.42 0l-9 9c-.39.39-.39 1.03 0 1.42l9 9c.39.39 1.03.39 1.42 0l9-9c.39-.38.39-1.03 0-1.42zM14 14.5V12h-4v3H8v-4c0-.55.45-1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>
+                        ¿Cómo llegar? Usa Waze
+                    </a>
+                </div>
+            </div>
+
+            <div class="sede-panel">
+                <div class="panel-header">
+                    <div class="panel-title-box">
+                        <img src="logopesc.png" alt="Logo Pescadores de Hombres" class="panel-logo">
+                        <h2>Pescadores de Hombres</h2>
+                    </div>
+                    <span class="schedule-tag">Lunes — 7:30 p.m.</span>
+                </div>
+                <div class="panel-body">
+                    <div class="info-list">
+                        <div class="info-item">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            <div><strong>Ubicación:</strong> Parroquia Santa María de Lomas del Norte, Zona 17.</div>
+                        </div>
+                        <div class="info-item">
+                            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 1.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                            <div><strong>Ideal para:</strong> Jóvenes y Adultos</div>
+                        </div>
+                    </div>
+
+                    <div class="widget-gallery">
+                        <img src="lunes1.jpeg" alt="Foto Lunes 1" class="gallery-img">
+                        <img src="lunes2.jpeg" alt="Foto Lunes 2" class="gallery-img">
+                        <img src="lunes3.jpeg" alt="Foto Lunes 3" class="gallery-img">
+                    </div>
+
+                    <a href="https://waze.com/ul/h9fxem9gy5" target="_blank" class="waze-anchor">
+                        <svg viewBox="0 0 24 24"><path d="M21.71 11.29l-9-9c-.39-.39-1.03-.39-1.42 0l-9 9c-.39.39-.39 1.03 0 1.42l9 9c.39.39 1.03.39 1.42 0l9-9c.39-.38.39-1.03 0-1.42zM14 14.5V12h-4v3H8v-4c0-.55.45-1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>
+                        ¿Cómo llegar? Usa Waze
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bottom-banner">
+            "No importa cuál sea tu historia, siempre habrá un lugar para ti."
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+```
